@@ -1,8 +1,10 @@
 class Solution(object):
     def twoSum(self, nums, target):
         seen = {}
-        for i in range(len(nums)):
-            total  = target - nums[i]
-            if total in seen:
-                return (seen[total],i)
-            seen[nums[i]] = i
+        for i, n in enumerate(nums):
+            diff = target - n
+            if diff in seen:
+                return [seen[diff],i]
+            seen[n] = i
+        return -1
+    
